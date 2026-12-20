@@ -429,6 +429,20 @@ body:not(.telefon)[data-gonka="osmotr"] canvas:active { cursor: grabbing }
   inset: -6px -2px calc(-2px - max(10px, env(safe-area-inset-bottom)));
 }
 .telefon .knopki button.gaz::after { right: -8px }
+
+/* Выше под большой палец. Под педалями нажатия по-прежнему работают до края экрана. */
+.telefon .knopki button:is([data-k="tormoz"], [data-k="gaz"]) {
+  --podem: 8px;
+  margin-bottom: var(--podem);
+  height: 116px;
+}
+.telefon .knopki button:is([data-k="tormoz"], [data-k="gaz"])::after {
+  top: -12px;
+  bottom: calc(-2px - var(--podem) - max(10px, env(safe-area-inset-bottom)));
+}
+@media (max-width: 620px) {
+  .telefon .knopki { row-gap: 14px }
+}
 </style></head>
 <body><div id="ekrany"></div>
 <div class="knopki">
